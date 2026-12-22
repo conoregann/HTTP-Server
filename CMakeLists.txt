@@ -5,8 +5,8 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Find Boost
-find_package(Boost REQUIRED COMPONENTS system)
+# Asio and System are header-only; Boost 1.89 removed the boost_system library
+find_package(Boost REQUIRED)
 
 add_executable(web_server
     src/main.cpp
@@ -15,7 +15,7 @@ add_executable(web_server
 )
 
 target_include_directories(web_server PRIVATE src)
-target_link_libraries(web_server PRIVATE Boost::system)
+target_link_libraries(web_server PRIVATE Boost::boost)
 
 # Enable some warnings
 if(MSVC)
